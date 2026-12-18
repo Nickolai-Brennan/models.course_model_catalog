@@ -1,0 +1,1255 @@
+{
+  "version": "0.1.0",
+  "status": "design",
+  "format": "JSON-compatible YAML 1.2",
+  "formulas": [
+    {
+      "id": "F251",
+      "model_id": "CM-001",
+      "expression": "polygon area by surface type",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "surface_polygons"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M251",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F252",
+      "model_id": "CM-001",
+      "expression": "100*(1-hypot(sum(cos(theta)),sum(sin(theta)))/n)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "hole_bearings"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M252",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F253",
+      "model_id": "CM-001",
+      "expression": "signed_angle(segment_a,segment_b)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "routing_segments"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M253",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F254",
+      "model_id": "CM-001",
+      "expression": "sum(abs(diff(z)))",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "elevation_samples"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M254",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F255",
+      "model_id": "CM-001",
+      "expression": "weighted_mean(normalized_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "hazard_features",
+        "fairway_features",
+        "green_features"
+      ],
+      "dependencies": [
+        "F251",
+        "F252",
+        "F253",
+        "F254"
+      ],
+      "output_metric_id": "M255",
+      "baseline_ids": [
+        "B255"
+      ],
+      "parameters": {
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.15,
+          0.15,
+          0.1
+        ],
+        "feature_order": [
+          "dogleg",
+          "elevation",
+          "hazards",
+          "fairway",
+          "green",
+          "routing"
+        ],
+        "status": "proposed"
+      },
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F256",
+      "model_id": "CM-002",
+      "expression": "cross_section_width(polygon,centerline,s)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "fairway_polygon",
+        "centerline"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M256",
+      "baseline_ids": [],
+      "parameters": {
+        "interval_yards": 25
+      },
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F257",
+      "model_id": "CM-002",
+      "expression": "diff(width)/diff(distance)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F256"
+      ],
+      "output_metric_id": "M257",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F258",
+      "model_id": "CM-002",
+      "expression": "integral(dispersion_density over fairway)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "fairway_polygon",
+        "tee_position",
+        "shot_dispersion"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M258",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F259",
+      "model_id": "CM-002",
+      "expression": "visible_area/landing_area",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "terrain",
+        "tee_position",
+        "landing_polygon"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M259",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F260",
+      "model_id": "CM-002",
+      "expression": "calibrated_power_precision(distance,width,landing,visibility)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "forced_carry"
+      ],
+      "dependencies": [
+        "F256",
+        "F257",
+        "F258",
+        "F259"
+      ],
+      "output_metric_id": "M260",
+      "baseline_ids": [
+        "B260"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F261",
+      "model_id": "CM-003",
+      "expression": "geometry(area,perimeter,width,depth)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "green_polygon"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M261",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F262",
+      "model_id": "CM-003",
+      "expression": "100*(1-4*pi*A/P^2)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F261"
+      ],
+      "output_metric_id": "M262",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F263",
+      "model_id": "CM-003",
+      "expression": "100*sqrt(dz_dx^2+dz_dy^2)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "green_elevation_grid"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M263",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F264",
+      "model_id": "CM-003",
+      "expression": "segment_topography(curvature,elevation)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "green_elevation_grid"
+      ],
+      "dependencies": [
+        "F263"
+      ],
+      "output_metric_id": "M264",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F265",
+      "model_id": "CM-003",
+      "expression": "integral(approach_density over usable_target)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "approach_dispersion",
+        "pin",
+        "usable_target"
+      ],
+      "dependencies": [
+        "F261",
+        "F264"
+      ],
+      "output_metric_id": "M265",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F266",
+      "model_id": "CM-004",
+      "expression": "bunker_density_and_intersection_probability",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "bunker_polygons",
+        "shot_dispersion"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M266",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F267",
+      "model_id": "CM-004",
+      "expression": "P(penalty given direction,distance)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "water_polygons",
+        "shot_outcomes"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M267",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F268",
+      "model_id": "CM-004",
+      "expression": "visible_recovery_corridor_fraction",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "tree_geometry",
+        "recovery_corridor"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M268",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F269",
+      "model_id": "CM-004",
+      "expression": "P(out_of_bounds)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "boundary_polygon",
+        "shot_dispersion"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M269",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F270",
+      "model_id": "CM-004",
+      "expression": "E(remaining_strokes given hazard,X)-E(remaining_strokes given reference,X)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "lies",
+        "penalties",
+        "remaining_strokes",
+        "player_ability"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M270",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F271",
+      "model_id": "CM-005",
+      "expression": "gower_similarity(turf_a,turf_b)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "turf_records"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M271",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F272",
+      "model_id": "CM-005",
+      "expression": "hierarchical_regression(scoring ~ grass + player + event)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "turf_records",
+        "scoring",
+        "player_id",
+        "event_id"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M272",
+      "baseline_ids": [
+        "B272"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F273",
+      "model_id": "CM-005",
+      "expression": "similarity(standardized_quarterly_climate_vectors)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "climate_records"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M273",
+      "baseline_ids": [
+        "B273"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F274",
+      "model_id": "CM-005",
+      "expression": "dot(wind_vector,hole_unit_bearing)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "wind_vector",
+        "hole_bearings"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M274",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F275",
+      "model_id": "CM-005",
+      "expression": "regression(scoring ~ wind+temperature+rainfall+firmness+humidity+green_speed)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "scoring",
+        "weather",
+        "course_setup"
+      ],
+      "dependencies": [
+        "F274"
+      ],
+      "output_metric_id": "M275",
+      "baseline_ids": [
+        "B275"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F276",
+      "model_id": "CM-006",
+      "expression": "100*ECDF(oriented_power_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "distance",
+        "forced_carry"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M276",
+      "baseline_ids": [
+        "B276"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F277",
+      "model_id": "CM-006",
+      "expression": "100*ECDF(oriented_precision_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F256",
+        "F265"
+      ],
+      "output_metric_id": "M277",
+      "baseline_ids": [
+        "B277"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F278",
+      "model_id": "CM-006",
+      "expression": "100*ECDF(oriented_recovery_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F266",
+        "F267",
+        "F268",
+        "F269",
+        "F270"
+      ],
+      "output_metric_id": "M278",
+      "baseline_ids": [
+        "B278"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F279",
+      "model_id": "CM-006",
+      "expression": "100*ECDF(oriented_putting_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "green_speed",
+        "putting_outcomes"
+      ],
+      "dependencies": [
+        "F263"
+      ],
+      "output_metric_id": "M279",
+      "baseline_ids": [
+        "B279"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F280",
+      "model_id": "CM-006",
+      "expression": "100*ECDF(oriented_strategy_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "decision_entropy",
+        "expected_value_differences"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M280",
+      "baseline_ids": [
+        "B280"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F281",
+      "model_id": "CM-007",
+      "expression": "pearson_and_spearman(traits,SG)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg"
+      ],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M281",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F282",
+      "model_id": "CM-007",
+      "expression": "partial_correlation(success,trait given ability,setup)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg",
+        "player_ability",
+        "course_setup"
+      ],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M282",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "-1 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F283",
+      "model_id": "CM-007",
+      "expression": "multivariate_regression(scoring ~ traits*conditions)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "scoring",
+        "course_setup"
+      ],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M283",
+      "baseline_ids": [
+        "B283"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F284",
+      "model_id": "CM-007",
+      "expression": "corr(SG_a-expected_SG_a,SG_b-expected_SG_b)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg",
+        "pre_event_expected_sg"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M284",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "-1 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F285",
+      "model_id": "CM-007",
+      "expression": "held_out_transfer_regression(source_residual,target_residual)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg",
+        "pre_event_expected_sg"
+      ],
+      "dependencies": [
+        "F284"
+      ],
+      "output_metric_id": "M285",
+      "baseline_ids": [
+        "B285"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F286",
+      "model_id": "CM-008",
+      "expression": "100*exp(-weighted_mean((za-zb)^2)/(2*tau^2))",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M286",
+      "baseline_ids": [
+        "B286"
+      ],
+      "parameters": {
+        "tau": null,
+        "weights": null
+      },
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F287",
+      "model_id": "CM-008",
+      "expression": "dot(a,b)/(norm(a)*norm(b))",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M287",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "-1 <= value <= 1"
+      ]
+    },
+    {
+      "id": "F288",
+      "model_id": "CM-008",
+      "expression": "optimal_assignment(hole_cost_matrix,unmatched_penalty)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "hole_features"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M288",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F289",
+      "model_id": "CM-008",
+      "expression": "hierarchical_clustering(course_fingerprints)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M289",
+      "baseline_ids": [
+        "B289"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F290",
+      "model_id": "CM-008",
+      "expression": "PCA(training_fingerprints)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M290",
+      "baseline_ids": [
+        "B290"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F291",
+      "model_id": "CM-009",
+      "expression": "unsupervised_family_clustering(course_fingerprints)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints"
+      ],
+      "dependencies": [
+        "F289"
+      ],
+      "output_metric_id": "M291",
+      "baseline_ids": [
+        "B291"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F292",
+      "model_id": "CM-009",
+      "expression": "supervised_architect_classifier(features,labels)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints",
+        "architect_labels"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M292",
+      "baseline_ids": [
+        "B292"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F293",
+      "model_id": "CM-009",
+      "expression": "shannon_entropy_and_variance(hole_features)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "hole_features"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M293",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F294",
+      "model_id": "CM-009",
+      "expression": "normalized_multidimensional_balance(traits)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M294",
+      "baseline_ids": [
+        "B294"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F295",
+      "model_id": "CM-009",
+      "expression": "isolation_forest(course_fingerprints)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "course_fingerprints"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M295",
+      "baseline_ids": [
+        "B295"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F296",
+      "model_id": "CM-010",
+      "expression": "adjusted_weighted_ability(player_ratings,demands,overall_ability)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "pre_event_player_ratings",
+        "player_ability"
+      ],
+      "dependencies": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "output_metric_id": "M296",
+      "baseline_ids": [
+        "B296"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance",
+        "0 <= value <= 100"
+      ]
+    },
+    {
+      "id": "F297",
+      "model_id": "CM-010",
+      "expression": "weighted_mean(residuals,similarity*effective_sample)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg",
+        "pre_event_expected_sg",
+        "effective_sample"
+      ],
+      "dependencies": [
+        "F286"
+      ],
+      "output_metric_id": "M297",
+      "baseline_ids": [
+        "B297"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F298",
+      "model_id": "CM-010",
+      "expression": "hierarchical_player_course_effects(residuals)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "historical_sg",
+        "pre_event_expected_sg",
+        "player_id",
+        "course_id"
+      ],
+      "dependencies": [],
+      "output_metric_id": "M298",
+      "baseline_ids": [],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F299",
+      "model_id": "CM-010",
+      "expression": "probabilistic_regression(baseline,architecture,transfer,environment)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "pre_event_expected_sg",
+        "course_setup"
+      ],
+      "dependencies": [
+        "F275",
+        "F296",
+        "F297",
+        "F298"
+      ],
+      "output_metric_id": "M299",
+      "baseline_ids": [
+        "B299"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    },
+    {
+      "id": "F300",
+      "model_id": "CM-010",
+      "expression": "rank(calibrated_ensemble_predictions)",
+      "expression_type": "descriptive_dsl_not_executable",
+      "source_inputs": [
+        "event_field"
+      ],
+      "dependencies": [
+        "F299"
+      ],
+      "output_metric_id": "M300",
+      "baseline_ids": [
+        "B300"
+      ],
+      "parameters": {},
+      "version": "0.1.0",
+      "status": "design",
+      "validation": [
+        "finite applicable values",
+        "required inputs present",
+        "unit consistency",
+        "record coverage and provenance"
+      ]
+    }
+  ]
+}
