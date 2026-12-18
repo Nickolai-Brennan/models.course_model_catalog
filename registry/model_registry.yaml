@@ -1,0 +1,147 @@
+{
+  "version": "0.1.0",
+  "status": "design",
+  "format": "JSON-compatible YAML 1.2",
+  "models": [
+    {
+      "id": "CM-001",
+      "name": "Architecture",
+      "formula_ids": [
+        "F251",
+        "F252",
+        "F253",
+        "F254",
+        "F255"
+      ],
+      "document": "models/CM-001-Architecture.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-002",
+      "name": "Fairway-Demand",
+      "formula_ids": [
+        "F256",
+        "F257",
+        "F258",
+        "F259",
+        "F260"
+      ],
+      "document": "models/CM-002-Fairway-Demand.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-003",
+      "name": "Green-Architecture",
+      "formula_ids": [
+        "F261",
+        "F262",
+        "F263",
+        "F264",
+        "F265"
+      ],
+      "document": "models/CM-003-Green-Architecture.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-004",
+      "name": "Hazard-Punishment",
+      "formula_ids": [
+        "F266",
+        "F267",
+        "F268",
+        "F269",
+        "F270"
+      ],
+      "document": "models/CM-004-Hazard-Punishment.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-005",
+      "name": "Environmental-Conditions",
+      "formula_ids": [
+        "F271",
+        "F272",
+        "F273",
+        "F274",
+        "F275"
+      ],
+      "document": "models/CM-005-Environmental-Conditions.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-006",
+      "name": "Course-Trait-Ratings",
+      "formula_ids": [
+        "F276",
+        "F277",
+        "F278",
+        "F279",
+        "F280"
+      ],
+      "document": "models/CM-006-Course-Trait-Ratings.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-007",
+      "name": "Course-Correlation",
+      "formula_ids": [
+        "F281",
+        "F282",
+        "F283",
+        "F284",
+        "F285"
+      ],
+      "document": "models/CM-007-Course-Correlation.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-008",
+      "name": "Course-Similarity",
+      "formula_ids": [
+        "F286",
+        "F287",
+        "F288",
+        "F289",
+        "F290"
+      ],
+      "document": "models/CM-008-Course-Similarity.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-009",
+      "name": "Course-Classification",
+      "formula_ids": [
+        "F291",
+        "F292",
+        "F293",
+        "F294",
+        "F295"
+      ],
+      "document": "models/CM-009-Course-Classification.md",
+      "version": "0.1.0",
+      "status": "design"
+    },
+    {
+      "id": "CM-010",
+      "name": "Player-Course-Compatibility",
+      "formula_ids": [
+        "F296",
+        "F297",
+        "F298",
+        "F299",
+        "F300"
+      ],
+      "document": "models/CM-010-Player-Course-Compatibility.md",
+      "version": "0.1.0",
+      "status": "design"
+    }
+  ]
+}
