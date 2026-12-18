@@ -1,0 +1,714 @@
+{
+  "version": "0.1.0",
+  "status": "design",
+  "format": "JSON-compatible YAML 1.2",
+  "metrics": [
+    {
+      "id": "M251",
+      "key": "area",
+      "unit": "m2",
+      "producer": "F251",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M252",
+      "key": "routing",
+      "unit": "score_0_100",
+      "producer": "F252",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M253",
+      "key": "dogleg",
+      "unit": "degree",
+      "producer": "F253",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M254",
+      "key": "elevation",
+      "unit": "m",
+      "producer": "F254",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M255",
+      "key": "complexity",
+      "unit": "score_0_100",
+      "producer": "F255",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M256",
+      "key": "width",
+      "unit": "m",
+      "producer": "F256",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M257",
+      "key": "narrowing",
+      "unit": "ratio",
+      "producer": "F257",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M258",
+      "key": "landing",
+      "unit": "probability",
+      "producer": "F258",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M259",
+      "key": "visibility",
+      "unit": "probability",
+      "producer": "F259",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M260",
+      "key": "driving",
+      "unit": "vector",
+      "producer": "F260",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M261",
+      "key": "green_geometry",
+      "unit": "record",
+      "producer": "F261",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M262",
+      "key": "irregularity",
+      "unit": "score_0_100",
+      "producer": "F262",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M263",
+      "key": "slope",
+      "unit": "percent",
+      "producer": "F263",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M264",
+      "key": "tiers",
+      "unit": "record",
+      "producer": "F264",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M265",
+      "key": "tolerance",
+      "unit": "probability",
+      "producer": "F265",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M266",
+      "key": "bunker",
+      "unit": "record",
+      "producer": "F266",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M267",
+      "key": "water",
+      "unit": "probability",
+      "producer": "F267",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M268",
+      "key": "trees",
+      "unit": "probability",
+      "producer": "F268",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M269",
+      "key": "boundary",
+      "unit": "probability",
+      "producer": "F269",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M270",
+      "key": "hazard_cost",
+      "unit": "strokes",
+      "producer": "F270",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M271",
+      "key": "turf_similarity",
+      "unit": "score_0_100",
+      "producer": "F271",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M272",
+      "key": "grass_effect",
+      "unit": "record",
+      "producer": "F272",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M273",
+      "key": "climate_similarity",
+      "unit": "score_0_100",
+      "producer": "F273",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M274",
+      "key": "wind",
+      "unit": "m/s",
+      "producer": "F274",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M275",
+      "key": "environment_response",
+      "unit": "record",
+      "producer": "F275",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M276",
+      "key": "power",
+      "unit": "score_0_100",
+      "producer": "F276",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M277",
+      "key": "precision",
+      "unit": "score_0_100",
+      "producer": "F277",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M278",
+      "key": "recovery",
+      "unit": "score_0_100",
+      "producer": "F278",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M279",
+      "key": "putting",
+      "unit": "score_0_100",
+      "producer": "F279",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M280",
+      "key": "strategy",
+      "unit": "score_0_100",
+      "producer": "F280",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M281",
+      "key": "trait_correlation",
+      "unit": "record",
+      "producer": "F281",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M282",
+      "key": "partial_correlation",
+      "unit": "correlation",
+      "producer": "F282",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M283",
+      "key": "difficulty_regression",
+      "unit": "record",
+      "producer": "F283",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M284",
+      "key": "residual_correlation",
+      "unit": "correlation",
+      "producer": "F284",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M285",
+      "key": "transfer",
+      "unit": "record",
+      "producer": "F285",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M286",
+      "key": "architecture_similarity",
+      "unit": "score_0_100",
+      "producer": "F286",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M287",
+      "key": "skill_similarity",
+      "unit": "correlation",
+      "producer": "F287",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M288",
+      "key": "hole_matching",
+      "unit": "record",
+      "producer": "F288",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M289",
+      "key": "clusters",
+      "unit": "category",
+      "producer": "F289",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M290",
+      "key": "pca",
+      "unit": "record",
+      "producer": "F290",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M291",
+      "key": "family",
+      "unit": "category",
+      "producer": "F291",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M292",
+      "key": "architect_signature",
+      "unit": "record",
+      "producer": "F292",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M293",
+      "key": "diversity",
+      "unit": "record",
+      "producer": "F293",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M294",
+      "key": "balance",
+      "unit": "score_0_100",
+      "producer": "F294",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M295",
+      "key": "outlier",
+      "unit": "record",
+      "producer": "F295",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M296",
+      "key": "skill_fit",
+      "unit": "score_0_100",
+      "producer": "F296",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M297",
+      "key": "similar_transfer",
+      "unit": "strokes",
+      "producer": "F297",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M298",
+      "key": "preferences",
+      "unit": "strokes",
+      "producer": "F298",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M299",
+      "key": "projection",
+      "unit": "record",
+      "producer": "F299",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    },
+    {
+      "id": "M300",
+      "key": "event_rank",
+      "unit": "rank",
+      "producer": "F300",
+      "nullable": true,
+      "grain": "requires_schema_binding",
+      "version": "0.1.0"
+    }
+  ],
+  "source_inputs": [
+    {
+      "id": "approach_dispersion",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "architect_labels",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "boundary_polygon",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "bunker_polygons",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "centerline",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "climate_records",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "course_fingerprints",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "course_id",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "course_setup",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "decision_entropy",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "distance",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "effective_sample",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "elevation_samples",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "event_field",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "event_id",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "expected_value_differences",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "fairway_features",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "fairway_polygon",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "forced_carry",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "green_elevation_grid",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "green_features",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "green_polygon",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "green_speed",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "hazard_features",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "historical_sg",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "hole_bearings",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "hole_features",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "landing_polygon",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "lies",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "penalties",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "pin",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "player_ability",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "player_id",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "pre_event_expected_sg",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "pre_event_player_ratings",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "putting_outcomes",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "recovery_corridor",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "remaining_strokes",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "routing_segments",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "scoring",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "shot_dispersion",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "shot_outcomes",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "surface_polygons",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "tee_position",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "terrain",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "tree_geometry",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "turf_records",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "usable_target",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "water_polygons",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "weather",
+      "status": "unbound",
+      "unit": null
+    },
+    {
+      "id": "wind_vector",
+      "status": "unbound",
+      "unit": null
+    }
+  ]
+}
