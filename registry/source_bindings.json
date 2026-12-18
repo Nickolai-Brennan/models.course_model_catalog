@@ -1,0 +1,894 @@
+{
+  "version": "0.1.0",
+  "inputs": [
+    {
+      "id": "approach_dispersion",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "approach_dispersion"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "architect_labels",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "architect_labels"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "boundary_polygon",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "boundary"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "bunker_polygons",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "bunker"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "centerline",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "centerline"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "climate_records",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "climate_records"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "course_fingerprints",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "course_fingerprints"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "course_id",
+      "target": "reference.course.course_id",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "course_setup",
+      "target": "reference.event_setup.attributes",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "decision_entropy",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "decision_entropy"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "distance",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "distance"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "effective_sample",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "effective_sample"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "elevation_samples",
+      "target": "course_geometry.elevation_sample.elevation_m",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "event_field",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "event_field"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "event_id",
+      "target": "reference.event.event_id",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "expected_value_differences",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "expected_value_differences"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "fairway_features",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "fairway_features"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "fairway_polygon",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "fairway"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "forced_carry",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "forced_carry"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "green_elevation_grid",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "green_elevation_grid"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "green_features",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "green_features"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "green_polygon",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "green"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "green_speed",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "green_speed"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "hazard_features",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "hazard_features"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "historical_sg",
+      "target": "tracking.performance.sg",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "hole_bearings",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "hole_bearings"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "hole_features",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "hole_features"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "landing_polygon",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "landing"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "lies",
+      "target": "tracking.shot.lie",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "penalties",
+      "target": "tracking.shot.penalties",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "pin",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "pin"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "player_ability",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "player_ability"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "player_id",
+      "target": "reference.player.player_id",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "pre_event_expected_sg",
+      "target": "tracking.performance.expected_sg",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "pre_event_player_ratings",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "pre_event_player_ratings"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "putting_outcomes",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "putting_outcomes"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "recovery_corridor",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "recovery"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "remaining_strokes",
+      "target": "tracking.shot.remaining_strokes",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "routing_segments",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "centerline"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "scoring",
+      "target": "tracking.performance.score",
+      "selector": null,
+      "status": "proposed_column",
+      "upstream_verified": false
+    },
+    {
+      "id": "shot_dispersion",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "shot_dispersion"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "shot_outcomes",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "shot_outcomes"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "surface_polygons",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "surface"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "tee_position",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "tee"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "terrain",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "terrain"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "tree_geometry",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "tree"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "turf_records",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "turf_records"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "usable_target",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "usable_target"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "water_polygons",
+      "target": "course_geometry.feature.geom",
+      "selector": {
+        "kind": "water"
+      },
+      "status": "requires_geometry_adapter",
+      "upstream_verified": false
+    },
+    {
+      "id": "weather",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "weather"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    },
+    {
+      "id": "wind_vector",
+      "target": "course_measurements.input_value.value",
+      "selector": {
+        "input_id": "wind_vector"
+      },
+      "status": "requires_materialization",
+      "upstream_verified": false
+    }
+  ],
+  "outputs": [
+    {
+      "id": "M251",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M251"
+      },
+      "unit": "m2",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M252",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M252"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M253",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M253"
+      },
+      "unit": "degree",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M254",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M254"
+      },
+      "unit": "m",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M255",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M255"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M256",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M256"
+      },
+      "unit": "m",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M257",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M257"
+      },
+      "unit": "ratio",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M258",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M258"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M259",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M259"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M260",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M260"
+      },
+      "unit": "vector",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M261",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M261"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M262",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M262"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M263",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M263"
+      },
+      "unit": "percent",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M264",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M264"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M265",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M265"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M266",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M266"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M267",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M267"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M268",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M268"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M269",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M269"
+      },
+      "unit": "probability",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M270",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M270"
+      },
+      "unit": "strokes",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M271",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M271"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M272",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M272"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M273",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M273"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M274",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M274"
+      },
+      "unit": "m/s",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M275",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M275"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M276",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M276"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M277",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M277"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M278",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M278"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M279",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M279"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M280",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M280"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M281",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M281"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M282",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M282"
+      },
+      "unit": "correlation",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M283",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M283"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M284",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M284"
+      },
+      "unit": "correlation",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M285",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M285"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M286",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M286"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M287",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M287"
+      },
+      "unit": "correlation",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M288",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M288"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M289",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M289"
+      },
+      "unit": "category",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M290",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M290"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M291",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M291"
+      },
+      "unit": "category",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M292",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M292"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M293",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M293"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M294",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M294"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M295",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M295"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M296",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M296"
+      },
+      "unit": "score_0_100",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M297",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M297"
+      },
+      "unit": "strokes",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M298",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M298"
+      },
+      "unit": "strokes",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M299",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M299"
+      },
+      "unit": "record",
+      "context_contract": "required; canonical context key pending domain grain review"
+    },
+    {
+      "id": "M300",
+      "target": "course_models.result.value",
+      "selector": {
+        "metric_id": "M300"
+      },
+      "unit": "rank",
+      "context_contract": "required; canonical context key pending domain grain review"
+    }
+  ]
+}
